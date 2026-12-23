@@ -55,12 +55,9 @@ describe Board do # rubocop:disable Metrics/BlockLength
     end
   end
   describe '#judge' do # rubocop:disable Metrics/BlockLength
-    before(:each) do
-      let(:player1) { instance_double('player1', symbol: 'x') }
-      let(:player2) { instance_double('player2', symbol: 'o') }
-    end
     context 'when the move does not end the game' do
       it 'not end the game' do
+        let(:player2) { instance_double('player2', symbol: 'o', move: 5) }
         pieces = [%w[_ _ _ _ _ _ _], %w[_ x _ _ _ _ _], %w[_ o _ _ _ _ _], %w[_ x _ o o _ _], %w[_ x _ x o _ _]]
         game.instance_variable_set(:@pieces, pieces)
         expect(game.instance_variable_get(:@round_ended)).to be(false)
@@ -69,6 +66,7 @@ describe Board do # rubocop:disable Metrics/BlockLength
     end
     context 'when player1 wins with a row' do
       before(:each) do
+        let(:player1) { instance_double('player1', symbol: 'x', move: 3) }
         pieces = [%w[_ _ _ _ _ _ _], %w[_ _ _ _ _ _ _], %w[_ _ _ _ _ _ _], %w[_ o _ o o _ _], %w[_ x x x x _ _]]
         game.instance_variable_set(:@pieces, pieces)
       end
@@ -83,6 +81,7 @@ describe Board do # rubocop:disable Metrics/BlockLength
     end
     context 'when player2 wins with a column' do
       before(:each) do
+        let(:player2) { instance_double('player2', symbol: 'o', move: 4) }
         pieces = [%w[_ _ _ _ _ _ _], %w[_ _ _ o _ _ _], %w[_ x _ o _ _ _], %w[_ x _ o o _ _], %w[x x _ o o x _]]
         game.instance_variable_set(:@pieces, pieces)
       end
@@ -97,6 +96,7 @@ describe Board do # rubocop:disable Metrics/BlockLength
     end
     context 'when player2 wins with a diagonal' do
       before(:each) do
+        let(:player2) { instance_double('player2', symbol: 'o', move: 1) }
         pieces = [%w[x _ _ _ _ _ _], %w[o _ _ o _ _ _], %w[x o _ o _ _ _], %w[x x o x o _ _], %w[x x _ o o x _]]
         game.instance_variable_set(:@pieces, pieces)
       end
@@ -111,6 +111,7 @@ describe Board do # rubocop:disable Metrics/BlockLength
     end
     context 'when the move results in a draw' do
       before(:each) do
+        let(:player1) { instance_double('player1', symbol: 'o', move: 1) }
         pieces = [%w[x o x o x o x], %w[x o x o x o x], %w[o x o x o x o], %w[x o x o x o x], %w[x o x o x o x]]
         game.instance_variable_set(:@pieces, pieces)
       end
