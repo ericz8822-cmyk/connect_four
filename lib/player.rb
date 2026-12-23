@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Player # rubocop:disable Style/Documentation
+  attr_reader :symbol
+
   def initialize(symbol)
     @symbol = symbol
     @move = nil
