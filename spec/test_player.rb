@@ -25,6 +25,11 @@ describe Player do # rubocop:disable Metrics/BlockLength
         pieces = [%w[_ _ _ _ _ _ _], %w[_ _ _ _ _ _ _], %w[_ _ _ _ _ _ _], %w[_ _ _ _ _ _ _], %w[_ _ _ _ _ _ _]]
         expect(player.get_move(pieces)).to eq(4)
       end
+      it 'update move' do
+        expect(player.instance_variable_get(:@move)).to eq(4)
+        pieces = [%w[_ _ _ _ _ _ _], %w[_ _ _ _ _ _ _], %w[_ _ _ _ _ _ _], %w[_ _ _ _ _ _ _], %w[_ _ _ _ _ _ _]]
+        player.get_move(pieces)
+      end
     end
     context 'when receives a move in a full column and then two invalid move' do
       before(:each) do
@@ -44,7 +49,12 @@ describe Player do # rubocop:disable Metrics/BlockLength
       end
       it 'returns correct' do
         pieces = [%w[_ _ _ o _ _ _], %w[_ _ _ o _ _ _], %w[_ _ _ x _ _ _], %w[_ _ _ o _ _ _], %w[_ _ _ x _ _ _]]
-        expect(player.get_move(pieces)).to eq(4)
+        expect(player.get_move(pieces)).to eq(3)
+      end
+      it 'update move' do
+        expect(player.instance_variable_get(:@move)).to eq(3)
+        pieces = [%w[_ _ _ o _ _ _], %w[_ _ _ o _ _ _], %w[_ _ _ x _ _ _], %w[_ _ _ o _ _ _], %w[_ _ _ x _ _ _]]
+        player.get_move(pieces)
       end
     end
   end
