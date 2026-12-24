@@ -3,7 +3,7 @@
 require_relative '../lib/player'
 
 describe Player do # rubocop:disable Metrics/BlockLength
-  subject(:player) { described_class.new('x') }
+  subject(:player) { described_class.new('Player', 'x') }
   describe '#get_move' do # rubocop:disable Metrics/BlockLength
     context 'when receives two invalid moves' do
       before(:each) do

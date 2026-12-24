@@ -3,7 +3,8 @@
 class Player # rubocop:disable Style/Documentation
   attr_reader :symbol, :move
 
-  def initialize(symbol)
+  def initialize(name, symbol)
+    @name = name
     @symbol = symbol
     @move = nil
   end
