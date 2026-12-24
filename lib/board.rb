@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Board # rubocop:disable Style/Documentation
+  attr_reader :round_ended
+
   def initialize
     @pieces = [%w[_ _ _ _ _ _ _], %w[_ _ _ _ _ _ _], %w[_ _ _ _ _ _ _], %w[_ _ _ _ _ _ _], %w[_ _ _ _ _ _ _]]
     @round = 0
